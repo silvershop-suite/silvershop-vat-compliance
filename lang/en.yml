@@ -20,6 +20,10 @@ en:
     Help: 'EU businesses: enter your VAT number to have VAT reverse-charged where applicable. Leave blank otherwise.'
     Malformed: 'That does not look like a valid VAT number.'
     NotRecognised: 'VIES did not recognise this VAT number. Leave it blank if you are not a business.'
+  SilverShop\VatCompliance\Checkout\BusinessDetailsCheckout:
+    IsBusiness: 'Ordering as a business?'
+    Company: 'Company name'
+    CompanyRequired: 'Please enter your company name.'
   SilverShop\VatCompliance\Report\VatByRateReport:
     TITLE: 'VAT by rate'
     DESC: 'VAT collected per tax rate for a period, from issued invoices.'

@@ -23,6 +23,7 @@ use SilverStripe\SiteConfig\SiteConfig;
  * @property string $VATNumberName
  * @property string $VATNumberRequestIdentifier
  * @property bool $ReverseCharge
+ * @property bool $IsBusiness
  */
 class OrderVatExtension extends Extension
 {
@@ -36,6 +37,8 @@ class OrderVatExtension extends Extension
         'VATNumberRequestIdentifier' => 'Varchar(255)',
         'VATNumberCheckedAt' => 'Datetime',
         'ReverseCharge' => 'Boolean',
+        // Whether the buyer is ordering as a business — gates the checkout Company + VAT block.
+        'IsBusiness' => 'Boolean',
     ];
 
     /**

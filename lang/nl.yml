@@ -20,6 +20,10 @@ nl:
     Help: 'EU-bedrijven: voer uw btw-nummer in om de btw te laten verleggen waar van toepassing. Laat anders leeg.'
     Malformed: 'Dit lijkt geen geldig btw-nummer.'
     NotRecognised: 'VIES herkende dit btw-nummer niet. Laat het leeg als u geen bedrijf bent.'
+  SilverShop\VatCompliance\Checkout\BusinessDetailsCheckout:
+    IsBusiness: 'Ik bestel als bedrijf'
+    Company: 'Bedrijfsnaam'
+    CompanyRequired: 'Vul uw bedrijfsnaam in.'
   SilverShop\VatCompliance\Report\VatByRateReport:
     TITLE: 'Btw per tarief'
     DESC: 'Geïnde btw per belastingtarief voor een periode, op basis van uitgegeven facturen.'
