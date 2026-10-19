@@ -1,9 +1,9 @@
-# silvershop/vat-compliance
+# silvershop-suite/vat-compliance
 
 A VAT compliance layer for [SilverShop](https://github.com/silvershop/silvershop-core).
 
 SilverShop core already does **per-product tax** — a `TaxClass` (title + rate) on each product, applied
-per line by `FlatTax` and summarised per rate by [silvershop/invoicing](https://github.com/silvershop/silvershop-invoicing).
+per line by `FlatTax` and summarised per rate by [silvershop-suite/invoicing](https://github.com/silvershop/silvershop-invoicing).
 This module adds the **compliance** features that sit on top of that: things a real shop needs to charge
 and document VAT correctly.
 
@@ -16,13 +16,13 @@ and document VAT correctly.
 - PHP 8.3+
 - silverstripe/framework ^6
 - silvershop/core ^6
-- silvershop/invoicing *(optional)* — when installed, taxed shipping is folded into its per-rate VAT
+- silvershop-suite/invoicing *(optional)* — when installed, taxed shipping is folded into its per-rate VAT
   breakdown. Without it, the "Shipping tax class" setting still appears but has nothing to tag.
 
 ## Installation
 
 ```bash
-composer require silvershop/vat-compliance
+composer require silvershop-suite/vat-compliance
 ```
 
 Then run `dev/build?flush=1`.
@@ -36,7 +36,7 @@ Go to **Settings → Main → VAT → Shipping tax class** and pick one of your 
 
 - the shipping charge is taxed at that class's rate;
 - on invoices and credit memos the shipping amount joins the matching rate in the per-rate VAT
-  breakdown (via silvershop/invoicing).
+  breakdown (via silvershop-suite/invoicing).
 
 Leave the dropdown empty to keep shipping untaxed (the default). A 0% class also means no shipping VAT.
 

@@ -1,6 +1,6 @@
 {
-    "name": "silvershop/vat-compliance",
-    "description": "VAT compliance layer for SilverShop (EU first). v1: tax shipping at a configurable rate. Builds on core's TaxClass; integrates with silvershop/invoicing's per-rate VAT breakdown when present.",
+    "name": "silvershop-suite/vat-compliance",
+    "description": "VAT compliance layer for SilverShop (EU first). v1: tax shipping at a configurable rate. Builds on core's TaxClass; integrates with silvershop-suite/invoicing's per-rate VAT breakdown when present.",
     "type": "silverstripe-vendormodule",
     "license": "BSD-3-Clause",
     "keywords": [
@@ -36,7 +36,7 @@
         "squizlabs/php_codesniffer": "^3.0"
     },
     "suggest": {
-        "silvershop/invoicing": "Builds the per-rate VAT breakdown on invoices/credit memos; taxed shipping is folded into it.",
+        "silvershop-suite/invoicing": "Builds the per-rate VAT breakdown on invoices/credit memos; taxed shipping is folded into it.",
         "silvershop/shipping": "Provides the ShippingFrameworkModifier that the shipping tax class applies to by default."
     },
     "prefer-stable": true,
