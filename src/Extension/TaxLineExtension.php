@@ -9,7 +9,7 @@ use SilverStripe\SiteConfig\SiteConfig;
 /**
  * Tags a shipping modifier's snapshot line with the configured shipping tax rate.
  *
- * Applied to silvershop/invoicing's ShopInvoiceLine + ShopCreditMemoLine (only when invoicing is
+ * Applied to silvershop-suite/invoicing's ShopInvoiceLine + ShopCreditMemoLine (only when invoicing is
  * installed — see the module's _config.php). The snapshotter fires `updateSnapshotLine($source, $order)`
  * on each line as it is frozen; when $source is one of the configured shipping modifiers and a shipping
  * tax class is set on SiteConfig, the line's TaxRate is set so snapshotTaxSummary() includes the

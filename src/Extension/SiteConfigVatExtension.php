@@ -13,10 +13,10 @@ use SilverStripe\ORM\DataObject;
  * Adds a global "Shipping tax class" setting to SiteConfig. Picking a core {@see TaxClass} makes
  * delivery/shipping charges taxable at that class's rate; leaving it empty keeps shipping untaxed
  * (SilverShop's default). The rate is consumed by {@see TaxLineExtension}, which tags the shipping
- * modifier's invoice line so silvershop/invoicing folds it into the per-rate VAT breakdown.
+ * modifier's invoice line so silvershop-suite/invoicing folds it into the per-rate VAT breakdown.
  *
  * Region-neutral: this is just "tax shipping at rate X". EU-specific compliance (VIES, reverse-charge,
- * OSS) arrives in later versions of silvershop/vat-compliance.
+ * OSS) arrives in later versions of silvershop-suite/vat-compliance.
  *
  * @extends Extension<\SilverStripe\SiteConfig\SiteConfig>
  */

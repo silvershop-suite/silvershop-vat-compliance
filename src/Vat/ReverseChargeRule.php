@@ -8,7 +8,7 @@ namespace SilverShop\VatCompliance\Vat;
  * are different member states. Domestic B2B (same country) is normal VAT; an unconfirmed (Unavailable) or
  * invalid number never qualifies.
  *
- * Pure decision logic — the caller supplies the seller country (e.g. from silvershop/store-profile) and the
+ * Pure decision logic — the caller supplies the seller country (e.g. from silvershop-suite/store-profile) and the
  * already-validated buyer number. Applying the 0% to the order total is a separate concern (later slice).
  */
 final class ReverseChargeRule

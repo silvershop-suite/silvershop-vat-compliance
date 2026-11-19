@@ -41,7 +41,7 @@ class ReverseChargeModifier extends OrderModifier
 
         $precision = (int) Order::config()->get('rounding_precision');
 
-        // Apportion any order-level discount across items by value, matching how silvershop/invoicing's
+        // Apportion any order-level discount across items by value, matching how silvershop-suite/invoicing's
         // snapshotTaxSummary() computes the per-rate VAT — so the VAT removed equals the VAT the invoice drops.
         $items = $order->Items();
         $itemGross = 0.0;

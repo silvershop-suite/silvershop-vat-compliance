@@ -14,13 +14,13 @@ use SilverStripe\Reports\Report;
 
 /**
  * VAT collected grouped by tax rate for a period, read from the per-rate VAT breakdown that
- * silvershop/invoicing freezes onto issued invoices (its Kind='Tax' snapshot lines). Prices are
+ * silvershop-suite/invoicing freezes onto issued invoices (its Kind='Tax' snapshot lines). Prices are
  * VAT-inclusive, so each tax line's Amount is the VAT for that rate; the taxable base (net) and the
  * gross are back-calculated from the rate (net = VAT / rate, gross = net + VAT). Deriving from the
  * frozen VAT keeps the figures consistent with the invoice — the Tax line already encodes the
  * discount apportionment and rounding snapshotTaxSummary() applied.
  *
- * Invoicing-guarded: the data lives on silvershop/invoicing's ShopInvoiceLine. Without invoicing the
+ * Invoicing-guarded: the data lives on silvershop-suite/invoicing's ShopInvoiceLine. Without invoicing the
  * report returns nothing (and _config.php hides it from the report list), so vat-compliance stays
  * installable standalone.
  */

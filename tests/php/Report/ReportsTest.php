@@ -13,7 +13,7 @@ use SilverStripe\Dev\SapphireTest;
  * Each VAT report instantiates, has a title, and its sourceRecords() runs cleanly on an empty DB —
  * which exercises the hand-written SQLSelect against the test database (SQLite in CI).
  *
- * VatByRateReport only returns data when silvershop/invoicing is installed; on an empty DB it returns
+ * VatByRateReport only returns data when silvershop-suite/invoicing is installed; on an empty DB it returns
  * an empty list either way (guard when absent, zero rows when present), so the assertion holds in both
  * the standalone module build and the site install (where invoicing is present).
  */

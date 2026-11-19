@@ -108,7 +108,7 @@ class ShippingVatTest extends SapphireTest
 
 /**
  * Stands in for an invoicing ShopInvoiceLine/ShopCreditMemoLine so the extension can be tested without
- * a hard dependency on silvershop/invoicing.
+ * a hard dependency on silvershop-suite/invoicing.
  */
 class ShippingVatTestLine extends DataObject implements TestOnly
 {

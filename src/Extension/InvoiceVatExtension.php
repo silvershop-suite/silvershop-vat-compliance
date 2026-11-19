@@ -11,7 +11,7 @@ use SilverStripe\SiteConfig\SiteConfig;
  * store-profile). invoicing's Invoice.ss renders the "VAT reverse-charged" note + buyer VAT number
  * from these; the seller VAT number already shows in the invoice header.
  *
- * Applied to silvershop/invoicing's ShopInvoice only when invoicing is installed (see _config.php).
+ * Applied to silvershop-suite/invoicing's ShopInvoice only when invoicing is installed (see _config.php).
  *
  * @extends Extension<\SilverShop\Invoicing\ShopInvoice>
  * @property bool $ReverseCharge

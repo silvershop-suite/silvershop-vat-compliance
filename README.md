@@ -3,7 +3,7 @@
 A VAT compliance layer for [SilverShop](https://github.com/silvershop/silvershop-core).
 
 SilverShop core already does **per-product tax** — a `TaxClass` (title + rate) on each product, applied
-per line by `FlatTax` and summarised per rate by [silvershop-suite/invoicing](https://github.com/silvershop/silvershop-invoicing).
+per line by `FlatTax` and summarised per rate by [silvershop-suite/invoicing](https://github.com/silvershop-suite/silvershop-invoicing).
 This module adds the **compliance** features that sit on top of that: things a real shop needs to charge
 and document VAT correctly.
 

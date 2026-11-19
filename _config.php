@@ -7,9 +7,9 @@ use SilverStripe\Core\Config\Config;
 use SilverStripe\Reports\Report;
 
 /**
- * The invoicing integrations only apply when silvershop/invoicing is installed (it owns the
+ * The invoicing integrations only apply when silvershop-suite/invoicing is installed (it owns the
  * ShopInvoiceLine / ShopCreditMemoLine / ShopInvoice classes). Guarding with class_exists() keeps
- * silvershop/vat-compliance installable without invoicing — the SiteConfig "Shipping tax class" setting
+ * silvershop-suite/vat-compliance installable without invoicing — the SiteConfig "Shipping tax class" setting
  * and the reverse-charge modifier still work; only the document integration is skipped.
  */
 $lineClasses = [
@@ -27,7 +27,7 @@ if (class_exists(\SilverShop\Invoicing\ShopInvoice::class)) {
     \SilverShop\Invoicing\ShopInvoice::add_extension(InvoiceVatExtension::class);
 }
 
-// VatByRateReport reads silvershop/invoicing's per-rate VAT breakdown (its ShopInvoiceLine). Without
+// VatByRateReport reads silvershop-suite/invoicing's per-rate VAT breakdown (its ShopInvoiceLine). Without
 // invoicing there is no such data, so hide the report from the CMS report list — it also returns an
 // empty list from sourceRecords(). Keeps vat-compliance installable standalone.
 if (!class_exists(\SilverShop\Invoicing\ShopInvoiceLine::class)) {
