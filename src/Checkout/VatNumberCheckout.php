@@ -74,7 +74,7 @@ class VatNumberCheckout extends CheckoutComponent
     private function error(string $message): void
     {
         $result = ValidationResult::create();
-        $result->addError($message, 'VATNumber');
+        $result->addFieldError('VATNumber', $message);
         throw ValidationException::create($result);
     }
 }

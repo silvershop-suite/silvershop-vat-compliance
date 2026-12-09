@@ -7,6 +7,10 @@ SilverStripe\SiteConfig\SiteConfig:
   extensions:
     - SilverShop\VatCompliance\Extension\SiteConfigVatExtension
 
+SilverShop\Page\CheckoutPageController:
+  extensions:
+    - SilverShop\VatCompliance\Extension\SteppedCheckoutExtension
+
 SilverShop\Model\Order:
   extensions:
     - SilverShop\VatCompliance\Extension\OrderVatExtension

@@ -56,6 +56,21 @@ SilverShop\VatCompliance\Extension\TaxLineExtension:
 
 Subclasses of a listed class match too.
 
+## At checkout: business block and VAT number
+
+"Ordering as a business?" reveals a company name (required when ticked) and an optional VAT number. The VAT
+number is checked with VIES; a valid business number from another EU country reverse-charges the order.
+
+- **One-page checkout:** in the form, through `VatAwareSinglePageCheckoutComponentConfig`.
+- **Stepped checkout:** on the delivery address step (`SteppedCheckoutExtension`), saved together with the
+  address. The address form's own Company field is left out there, so the company name is asked once and written
+  onto the address. To leave the stepped checkout alone:
+
+```yaml
+SilverShop\VatCompliance\Extension\SteppedCheckoutExtension:
+  enabled: false
+```
+
 ## How it works
 
 - `SiteConfigVatExtension` adds the `ShippingTaxClass` has_one + the CMS dropdown, and exposes

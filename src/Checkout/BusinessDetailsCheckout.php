@@ -49,9 +49,9 @@ class BusinessDetailsCheckout extends CheckoutComponent
         // Company is required only when ordering as a business (the field is hidden otherwise).
         if (!empty($data['IsBusiness']) && trim((string) ($data['Company'] ?? '')) === '') {
             $result = ValidationResult::create();
-            $result->addError(
-                _t(self::class . '.CompanyRequired', 'Please enter your company name.'),
-                'Company'
+            $result->addFieldError(
+                'Company',
+                _t(self::class . '.CompanyRequired', 'Please enter your company name.')
             );
             throw ValidationException::create($result);
         }
