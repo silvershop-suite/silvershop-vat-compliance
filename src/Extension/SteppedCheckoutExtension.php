@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace SilverShop\VatCompliance\Extension;
 
-use SilverShop\Checkout\CheckoutComponentConfig;
 use SilverShop\Forms\CheckoutForm;
-use SilverShop\Model\Order;
 use SilverShop\VatCompliance\Checkout\BusinessDetailsCheckout;
 use SilverShop\VatCompliance\Checkout\VatNumberCheckout;
 use SilverStripe\Core\Config\Configurable;
@@ -18,10 +16,9 @@ use SilverStripe\Forms\Form;
  * The one-page checkout gets them from
  * {@see \SilverShop\VatCompliance\Checkout\VatAwareSinglePageCheckoutComponentConfig}.
  *
- * The two components join the form's component config, so core validates them with the address. Core's address step
- * saves with a config of its own, so they are saved here, when core has written the address
- * ({@see OrderVatExtension::onSetShippingAddress()}): the company name then flows onto the address. The address
- * form's own Company field goes, so the company name is asked once.
+ * The two components join the form's component config, so core validates and saves them with the address (core 6.4
+ * saves the step with the form's own config): the address is written first, then the company name flows onto it. The
+ * address form's own Company field goes, so the company name is asked once.
  *
  * @extends Extension<\SilverShop\Page\CheckoutPageController>
  */
@@ -33,13 +30,6 @@ class SteppedCheckoutExtension extends Extension
      * Show the business block and VAT number on the delivery address step. Off: the stepped checkout doesn't ask.
      */
     private static bool $enabled = true;
-
-    /**
-     * The address step forms built in this request whose business block still has to be saved, by order ID.
-     *
-     * @var array<int, CheckoutForm>
-     */
-    protected static array $pending = [];
 
     public function updateShippingAddressForm(Form $form): void
     {
@@ -72,7 +62,6 @@ class SteppedCheckoutExtension extends Extension
             $data += $component->getData($order);
         }
         $form->loadDataFrom($data, Form::MERGE_IGNORE_FALSEISH);
-        self::$pending[(int) $order->ID] = $form;
 
         // After a refused submit core restores the posted values while building the form, before these fields
         // existed: restore them for these fields too.
@@ -81,23 +70,5 @@ class SteppedCheckoutExtension extends Extension
         if (is_array($posted)) {
             $form->loadDataFrom(array_intersect_key($posted, $data), Form::MERGE_IGNORE_FALSEISH);
         }
-    }
-
-    /**
-     * Save the business block of the address step that was just submitted (it passed validation with the address).
-     * Runs once per form; nothing to do for an order without one.
-     */
-    public static function saveWithAddress(Order $order): void
-    {
-        $form = self::$pending[(int) $order->ID] ?? null;
-        if ($form === null) {
-            return;
-        }
-        unset(self::$pending[(int) $order->ID]);
-
-        $config = CheckoutComponentConfig::create($order);
-        $config->addComponent(BusinessDetailsCheckout::create());
-        $config->addComponent(VatNumberCheckout::create());
-        $config->setData($form->getData());
     }
 }

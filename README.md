@@ -15,7 +15,7 @@ and document VAT correctly.
 
 - PHP 8.3+
 - silverstripe/framework ^6
-- silvershop/core ^6
+- silvershop/core ^6.4
 - silvershop-suite/invoicing *(optional)* — when installed, taxed shipping is folded into its per-rate VAT
   breakdown. Without it, the "Shipping tax class" setting still appears but has nothing to tag.
 

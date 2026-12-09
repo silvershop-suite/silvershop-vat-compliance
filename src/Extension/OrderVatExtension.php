@@ -45,15 +45,6 @@ class OrderVatExtension extends Extension
      * Validate a VAT number against VIES and store the result + reverse-charge decision on the order.
      * Empty input clears the stored VAT data. Does not write() — the caller persists the order.
      */
-    /**
-     * Core calls this when the checkout saved the delivery address: the stepped checkout's business block goes with
-     * it ({@see SteppedCheckoutExtension}).
-     */
-    public function onSetShippingAddress(mixed $address = null): void
-    {
-        SteppedCheckoutExtension::saveWithAddress($this->getOwner());
-    }
-
     public function applyVatNumber(string $raw): void
     {
         $owner = $this->getOwner();

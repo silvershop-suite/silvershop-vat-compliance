@@ -70,10 +70,8 @@ class SteppedCheckoutTest extends SapphireTest
             self::BUSINESS . 'Company' => 'Example BV',
             self::VAT . 'VATNumber' => '',
         ]);
-        // As core's address step saves: with a config of its own that only knows the address.
-        $config = CheckoutComponentConfig::create($order);
-        $config->addComponent(ShippingAddress::create());
-        $config->setData($form->getData());
+        // As core's address step saves (6.4+): with the form's own config.
+        $form->getConfig()->setData($form->getData());
 
         $order = Order::get()->byID($order->ID);
         $this->assertTrue((bool) $order->IsBusiness);
