@@ -113,7 +113,10 @@ class BusinessDetailsCheckout extends CheckoutComponent
                 if (!field) { return; }
                 var box = holder(field);
                 if (box) { box.style.display = on ? '' : 'none'; }
-                if (!on) { field.value = ''; }
+                if (!on && field.value) {
+                    field.value = '';
+                    field.dispatchEvent(new Event('input', { bubbles: true }));
+                }
             });
             if (company) {
                 company.required = on;

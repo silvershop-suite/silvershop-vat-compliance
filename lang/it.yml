@@ -17,9 +17,13 @@ it:
     Note: 'Inversione contabile dell''IVA — il cliente assolve l''IVA (cessione intracomunitaria UE, art. 196 Direttiva 2006/112/CE).'
   SilverShop\VatCompliance\Checkout\VatNumberCheckout:
     VATNumber: 'Partita IVA (imprese UE)'
-    Help: 'Imprese UE: inserisci la partita IVA per applicare l''inversione contabile ove prevista. Altrimenti lascia vuoto.'
-    Malformed: 'Questo non sembra un numero di partita IVA valido.'
+    Help: 'Imprese UE: inserisci la partita IVA per applicare l''inversione contabile ove prevista.'
+    Malformed: 'Questo non sembra un numero di partita IVA valido (ad es. {example}).'
     NotRecognised: 'VIES non ha riconosciuto questa partita IVA. Lascia vuoto se non sei un''impresa.'
+  SilverShop\VatCompliance\Checkout\BusinessDetailsCheckout:
+    IsBusiness: 'Ordino come azienda'
+    Company: 'Ragione sociale'
+    CompanyRequired: 'Inserisci la ragione sociale.'
   SilverShop\VatCompliance\Report\VatByRateReport:
     TITLE: 'IVA per aliquota'
     DESC: 'IVA riscossa per aliquota fiscale in un periodo, dalle fatture emesse.'

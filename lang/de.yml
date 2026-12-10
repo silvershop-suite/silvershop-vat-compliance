@@ -17,9 +17,13 @@ de:
     Note: 'Steuerschuldnerschaft des Leistungsempfängers — der Kunde schuldet die USt. (innergemeinschaftliche Lieferung, Art. 196 Richtlinie 2006/112/EG).'
   SilverShop\VatCompliance\Checkout\VatNumberCheckout:
     VATNumber: 'USt-IdNr. (EU-Unternehmen)'
-    Help: 'EU-Unternehmen: Geben Sie Ihre USt-IdNr. ein, damit die USt. ggf. im Reverse-Charge-Verfahren abgerechnet wird. Andernfalls leer lassen.'
-    Malformed: 'Das sieht nicht nach einer gültigen USt-IdNr. aus.'
+    Help: 'EU-Unternehmen: Geben Sie Ihre USt-IdNr. ein, damit die USt. ggf. im Reverse-Charge-Verfahren abgerechnet wird.'
+    Malformed: 'Das sieht nicht nach einer gültigen USt-IdNr. aus (z. B. {example}).'
     NotRecognised: 'VIES hat diese USt-IdNr. nicht erkannt. Lassen Sie das Feld leer, wenn Sie kein Unternehmen sind.'
+  SilverShop\VatCompliance\Checkout\BusinessDetailsCheckout:
+    IsBusiness: 'Ich bestelle als Unternehmen'
+    Company: 'Firmenname'
+    CompanyRequired: 'Bitte geben Sie den Firmennamen ein.'
   SilverShop\VatCompliance\Report\VatByRateReport:
     TITLE: 'MwSt. nach Satz'
     DESC: 'Erhobene MwSt. pro Steuersatz für einen Zeitraum, aus ausgestellten Rechnungen.'

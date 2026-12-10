@@ -26,6 +26,13 @@ class VatNumberTest extends TestCase
         $this->assertFalse($vat->isEu());
     }
 
+    public function testGreeceUsesItsVatPrefix(): void
+    {
+        $this->assertSame('EL123456789', VatNumber::parse('GR 123456789')?->full());
+        $this->assertSame('EL', VatNumber::prefix('GR'));
+        $this->assertSame('NL', VatNumber::prefix('nl'));
+    }
+
     #[DataProvider('unparseable')]
     public function testRejectsUnparseable(string $raw): void
     {

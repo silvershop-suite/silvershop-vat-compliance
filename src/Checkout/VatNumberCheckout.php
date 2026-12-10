@@ -2,9 +2,11 @@
 
 namespace SilverShop\VatCompliance\Checkout;
 
+use Locale;
 use SilverShop\Checkout\Component\CheckoutComponent;
 use SilverShop\Model\Order;
 use SilverShop\VatCompliance\Vat\VatNumber;
+use SilverShop\VatCompliance\Vat\VatNumberFormat;
 use SilverShop\VatCompliance\Vat\ViesStatus;
 use SilverShop\VatCompliance\Vat\ViesValidator;
 use SilverStripe\Core\Injector\Injector;
@@ -12,6 +14,8 @@ use SilverStripe\Core\Validation\ValidationException;
 use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\TextField;
+use SilverStripe\i18n\i18n;
+use SilverStripe\View\Requirements;
 
 /**
  * Optional checkout field for the buyer's EU VAT number. On submit it hands the value to
@@ -23,13 +27,17 @@ class VatNumberCheckout extends CheckoutComponent
 {
     public function getFormFields(Order $order): FieldList
     {
+        Requirements::javascript('silvershop-suite/vat-compliance:client/dist/vat-number.js');
+
         return FieldList::create(
             TextField::create('VATNumber', _t(self::class . '.VATNumber', 'VAT number (EU businesses)'))
                 ->setDescription(_t(
                     self::class . '.Help',
-                    'EU businesses: enter your VAT number to have VAT reverse-charged where applicable. '
-                    . 'Leave blank otherwise.'
+                    'EU businesses: enter your VAT number to have VAT reverse-charged where applicable.'
                 ))
+                ->setAttribute('data-vat-formats', (string) json_encode(VatNumberFormat::all()))
+                ->setAttribute('data-vat-message', $this->malformed('{example}'))
+                ->setAttribute('data-vat-example', $this->example($order))
         );
     }
 
@@ -45,8 +53,9 @@ class VatNumberCheckout extends CheckoutComponent
             return true; // optional
         }
 
-        if (VatNumber::parse($raw) === null) {
-            $this->error(_t(self::class . '.Malformed', 'That does not look like a valid VAT number.'));
+        $vat = VatNumber::parse($raw);
+        if ($vat === null || !VatNumberFormat::matches($vat)) {
+            $this->error($this->malformed($this->example($order, $vat)));
         }
 
         $result = Injector::inst()->get(ViesValidator::class)->validate($raw);
@@ -66,6 +75,31 @@ class VatNumberCheckout extends CheckoutComponent
         $order->applyVatNumber((string) ($data['VATNumber'] ?? ''));
         $order->write();
         return $order;
+    }
+
+    private function malformed(string $example): string
+    {
+        return _t(
+            self::class . '.Malformed',
+            'That does not look like a valid VAT number (e.g. {example}).',
+            ['example' => $example]
+        );
+    }
+
+    /**
+     * An example the customer recognises: of the country the number starts with, else of the delivery address, the
+     * shop or the site's language.
+     */
+    private function example(Order $order, ?VatNumber $vat = null): string
+    {
+        $address = $order->ShippingAddress();
+
+        return VatNumberFormat::example(
+            $vat?->country(),
+            $address && $address->exists() ? (string) $address->Country : null,
+            $order->sellerCountry(),
+            (string) Locale::getRegion(i18n::get_locale())
+        );
     }
 
     /**

@@ -25,7 +25,7 @@ final class VatNumber
             return null;
         }
 
-        $country = substr($clean, 0, 2);
+        $country = self::prefix($clean);
         $number = substr($clean, 2);
 
         if (!ctype_alpha($country) || $number === '') {
@@ -33,6 +33,17 @@ final class VatNumber
         }
 
         return new self($country, $number);
+    }
+
+    /**
+     * The VAT prefix at the start of a VAT number, or for an ISO country code: the same two letters, except for
+     * Greece, whose VAT numbers start with EL and not GR.
+     */
+    public static function prefix(string $code): string
+    {
+        $prefix = strtoupper(substr(trim($code), 0, 2));
+
+        return $prefix === 'GR' ? 'EL' : $prefix;
     }
 
     public function country(): string

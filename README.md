@@ -61,6 +61,10 @@ Subclasses of a listed class match too.
 "Ordering as a business?" reveals a company name (required when ticked) and an optional VAT number. The VAT
 number is checked with VIES; a valid business number from another EU country reverse-charges the order.
 
+The number's format is checked first, per EU country (`VatNumberFormat`, e.g. `NL123456789B01`): in the browser when
+the customer leaves the field, and again on the server. So a typing error gets an example at once, and isn't accepted
+when VIES is unavailable. Spaces, dots and lower case are fine.
+
 - **One-page checkout:** in the form, through `VatAwareSinglePageCheckoutComponentConfig`.
 - **Stepped checkout:** on the delivery address step (`SteppedCheckoutExtension`), saved together with the
   address. The address form's own Company field is left out there, so the company name is asked once and written
