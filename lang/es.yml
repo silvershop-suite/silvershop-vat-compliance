@@ -19,7 +19,7 @@ es:
     VATNumber: 'Número de IVA (empresas de la UE)'
     Help: 'Empresas de la UE: introduzca su número de IVA para aplicar la inversión del sujeto pasivo cuando proceda.'
     Malformed: 'Esto no parece un número de IVA válido (p. ej., {example}).'
-    NotRecognised: 'VIES no reconoció este número de IVA. Déjelo vacío si no es una empresa.'
+    NotRecognised: 'Este número de IVA no figura en el registro europeo de IVA. ¿No es una empresa? Deje el campo vacío.'
   SilverShop\VatCompliance\Checkout\BusinessDetailsCheckout:
     IsBusiness: 'Compro como empresa'
     Company: 'Nombre de la empresa'

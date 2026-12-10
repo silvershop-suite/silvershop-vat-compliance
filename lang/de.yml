@@ -19,7 +19,7 @@ de:
     VATNumber: 'USt-IdNr. (EU-Unternehmen)'
     Help: 'EU-Unternehmen: Geben Sie Ihre USt-IdNr. ein, damit die USt. ggf. im Reverse-Charge-Verfahren abgerechnet wird.'
     Malformed: 'Das sieht nicht nach einer gültigen USt-IdNr. aus (z. B. {example}).'
-    NotRecognised: 'VIES hat diese USt-IdNr. nicht erkannt. Lassen Sie das Feld leer, wenn Sie kein Unternehmen sind.'
+    NotRecognised: 'Diese USt-IdNr. steht nicht im europäischen Mehrwertsteuerregister. Kein Unternehmen? Lassen Sie das Feld leer.'
   SilverShop\VatCompliance\Checkout\BusinessDetailsCheckout:
     IsBusiness: 'Ich bestelle als Unternehmen'
     Company: 'Firmenname'

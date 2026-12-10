@@ -19,7 +19,7 @@ nl:
     VATNumber: 'Btw-nummer (EU-bedrijven)'
     Help: 'EU-bedrijven: vul btw-nummer in om de btw te laten verleggen waar dat kan.'
     Malformed: 'Dit lijkt geen geldig btw-nummer (bijv. {example}).'
-    NotRecognised: 'VIES herkende dit btw-nummer niet. Geen bedrijf? Laat het veld dan leeg.'
+    NotRecognised: 'Dit btw-nummer staat niet in het Europese btw-register. Geen bedrijf? Laat het veld leeg.'
   SilverShop\VatCompliance\Checkout\BusinessDetailsCheckout:
     IsBusiness: 'Ik bestel als bedrijf'
     Company: 'Bedrijfsnaam'

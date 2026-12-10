@@ -19,7 +19,7 @@ fr:
     VATNumber: 'Numéro de TVA (entreprises de l''UE)'
     Help: 'Entreprises de l''UE : saisissez votre numéro de TVA pour bénéficier de l''autoliquidation le cas échéant.'
     Malformed: 'Cela ne ressemble pas à un numéro de TVA valide (p. ex. {example}).'
-    NotRecognised: 'VIES n''a pas reconnu ce numéro de TVA. Laissez vide si vous n''êtes pas une entreprise.'
+    NotRecognised: 'Ce numéro de TVA ne figure pas dans le registre européen de la TVA. Vous n''êtes pas une entreprise ? Laissez le champ vide.'
   SilverShop\VatCompliance\Checkout\BusinessDetailsCheckout:
     IsBusiness: 'Je commande en tant qu''entreprise'
     Company: 'Nom de l''entreprise'

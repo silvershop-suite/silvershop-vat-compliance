@@ -62,7 +62,7 @@ class VatNumberCheckout extends CheckoutComponent
         if ($result->status === ViesStatus::Invalid) {
             $this->error(_t(
                 self::class . '.NotRecognised',
-                'VIES did not recognise this VAT number. Leave it blank if you are not a business.'
+                'This VAT number is not in the European VAT register. Not a business? Leave the field empty.'
             ));
         }
 

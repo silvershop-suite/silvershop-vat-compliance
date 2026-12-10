@@ -19,7 +19,7 @@ en:
     VATNumber: 'VAT number (EU businesses)'
     Help: 'EU businesses: enter your VAT number to have VAT reverse-charged where applicable.'
     Malformed: 'That does not look like a valid VAT number (e.g. {example}).'
-    NotRecognised: 'VIES did not recognise this VAT number. Leave it blank if you are not a business.'
+    NotRecognised: 'This VAT number is not in the European VAT register. Not a business? Leave the field empty.'
   SilverShop\VatCompliance\Checkout\BusinessDetailsCheckout:
     IsBusiness: 'Ordering as a business?'
     Company: 'Company name'

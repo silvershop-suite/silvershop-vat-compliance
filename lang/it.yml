@@ -19,7 +19,7 @@ it:
     VATNumber: 'Partita IVA (imprese UE)'
     Help: 'Imprese UE: inserisci la partita IVA per applicare l''inversione contabile ove prevista.'
     Malformed: 'Questo non sembra un numero di partita IVA valido (ad es. {example}).'
-    NotRecognised: 'VIES non ha riconosciuto questa partita IVA. Lascia vuoto se non sei un''impresa.'
+    NotRecognised: 'Questa partita IVA non risulta nel registro IVA europeo. Non sei un''azienda? Lascia il campo vuoto.'
   SilverShop\VatCompliance\Checkout\BusinessDetailsCheckout:
     IsBusiness: 'Ordino come azienda'
     Company: 'Ragione sociale'
