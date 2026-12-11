@@ -33,7 +33,9 @@ class TaxLineExtension extends Extension
      */
     public function updateSnapshotLine($source, $order): void
     {
-        if (!is_object($source)) {
+        // silvershop-suite/invoicing 1.4 gives costs their VAT itself, with this shipping tax class as its "fixed"
+        // policy.
+        if (!is_object($source) || class_exists('SilverShop\\Invoicing\\Tax\\AncillaryCosts')) {
             return;
         }
 

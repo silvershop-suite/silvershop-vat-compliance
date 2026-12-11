@@ -71,4 +71,24 @@ class ReverseChargeRuleTest extends TestCase
             $this->rule->applies($buyer, $this->viesResult(ViesStatus::Valid, 'DE123456789'), 'US')
         );
     }
+
+    /**
+     * Goods: also where they are sent. A German VAT number with delivery in the Netherlands pays Dutch VAT.
+     */
+    public function testIntraCommunitySupplyNeedsDispatchToAnotherMemberState(): void
+    {
+        $buyer = VatNumber::parse('DE123456789');
+        $valid = $this->viesResult(ViesStatus::Valid, 'DE123456789');
+
+        $this->assertTrue($this->rule->isIntraCommunitySupply($buyer, $valid, 'NL', 'DE'));
+        $this->assertTrue($this->rule->isIntraCommunitySupply($buyer, $valid, 'NL', 'BE'));
+        $this->assertFalse($this->rule->isIntraCommunitySupply($buyer, $valid, 'NL', 'NL'));
+        $this->assertFalse($this->rule->isIntraCommunitySupply(
+            $buyer,
+            $this->viesResult(ViesStatus::Unavailable, 'DE123456789'),
+            'NL',
+            'DE'
+        ));
+        $this->assertTrue($this->rule->applies($buyer, $valid, 'NL'), 'services: the number decides');
+    }
 }

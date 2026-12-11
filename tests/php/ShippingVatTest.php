@@ -62,6 +62,9 @@ class ShippingVatTest extends SapphireTest
 
     public function testShippingLineTaggedWithConfiguredRate(): void
     {
+        if (class_exists('SilverShop\\Invoicing\\Tax\\AncillaryCosts')) {
+            $this->markTestSkipped('silvershop-suite/invoicing 1.4 gives shipping its VAT itself ("fixed").');
+        }
         Config::modify()->set(
             TaxLineExtension::class,
             'shipping_modifier_classes',

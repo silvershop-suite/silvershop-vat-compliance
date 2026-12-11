@@ -2,20 +2,24 @@
 
 namespace SilverShop\VatCompliance\Extension;
 
-use SilverShop\VatCompliance\Vat\ReverseChargeRule;
+use SilverShop\VatCompliance\Vat\SupplyKind;
 use SilverShop\VatCompliance\Vat\VatNumber;
+use SilverShop\VatCompliance\Vat\VatTreatment;
+use SilverShop\VatCompliance\Vat\ViesStatus;
 use SilverShop\VatCompliance\Vat\ViesValidator;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Extension;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\ReadonlyField;
+use SilverStripe\ORM\DataObject;
 use SilverStripe\SiteConfig\SiteConfig;
 
 /**
- * Stores the buyer's VAT number and its VIES result on the order, as an audit snapshot, and records whether
- * the order qualifies for EU reverse charge. This slice only captures + decides; applying the 0% to the
- * total is a later slice.
+ * Stores the buyer's VAT number and its VIES result on the order, as an audit snapshot, and records whether the order
+ * qualifies for EU reverse charge: whether any of its lines does, see {@see vatTreatment()}. Since 1.5 per line: goods
+ * only when they are sent to another member state (intra-Community supply), services wherever they are delivered. While
+ * the order is a cart the flag follows its items and delivery address.
  *
  * @extends Extension<\SilverShop\Model\Order>
  * @property string $VATNumber
@@ -70,9 +74,72 @@ class OrderVatExtension extends Extension
         $owner->VATNumberRequestIdentifier = $result->requestIdentifier ?? '';
         $owner->VATNumberCheckedAt = $result->checkedAt?->format('Y-m-d H:i:s');
 
-        $sellerCountry = $this->sellerCountry();
-        $owner->ReverseCharge = $vat !== null && $sellerCountry !== null
-            && (new ReverseChargeRule())->applies($vat, $result, $sellerCountry);
+        $owner->ReverseCharge = $vat !== null && $this->sellerCountry() !== null && $result->isValid()
+            && $this->hasReverseCharge();
+    }
+
+    /**
+     * How the VAT of a line works, see {@see VatTreatment}: domestic, intra_community, reverse_charge or export. From
+     * the VAT number as VIES confirmed it, the delivery address and whether the product is a service.
+     *
+     * An order that is reverse-charged without a VAT number (set by code before version 1.5) is reverse-charged on
+     * every line.
+     */
+    public function vatTreatment(?DataObject $buyable = null): string
+    {
+        $owner = $this->getOwner();
+        $number = trim((string) $owner->VATNumber);
+        if ($number === '' && $owner->ReverseCharge) {
+            return VatTreatment::REVERSE_CHARGE;
+        }
+        $vat = $number !== '' ? VatNumber::parse($number) : null;
+        $isValid = $vat !== null && $owner->VATNumberStatus === ViesStatus::Valid->value;
+
+        return VatTreatment::decide(
+            $this->sellerCountry(),
+            $this->deliveryCountry(),
+            $isValid ? $vat : null,
+            SupplyKind::isService($buyable)
+        );
+    }
+
+    /**
+     * Whether a line of the order is an intra-Community supply or reverse-charged.
+     */
+    public function hasReverseCharge(): bool
+    {
+        foreach ($this->getOwner()->Items() as $item) {
+            $buyable = $item->hasMethod('Buyable') ? $item->Buyable() : null;
+            if (VatTreatment::isReversed($this->vatTreatment($buyable instanceof DataObject ? $buyable : null))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Where the goods are sent: the country of the delivery address (ISO code), or null.
+     */
+    public function deliveryCountry(): ?string
+    {
+        $address = $this->getOwner()->ShippingAddress();
+        $country = $address && $address->exists() ? strtoupper(trim((string) $address->Country)) : '';
+
+        return $country !== '' ? $country : null;
+    }
+
+    /**
+     * A cart follows its items and delivery address: a German VAT number with delivery in the Netherlands pays Dutch
+     * VAT on goods. A placed order keeps what it was placed with.
+     */
+    protected function onBeforeWrite(): void
+    {
+        $owner = $this->getOwner();
+        if ($owner->Status !== 'Cart' || trim((string) $owner->VATNumber) === '' || !$owner->isInDB()) {
+            return;
+        }
+        $owner->ReverseCharge = $owner->VATNumberStatus === ViesStatus::Valid->value && $this->hasReverseCharge();
     }
 
     /**
@@ -87,9 +154,14 @@ class OrderVatExtension extends Extension
         }
 
         $config = SiteConfig::current_site_config();
-        $code = $config->hasField('StoreCountryCode') ? (string) $config->StoreCountryCode : '';
+        foreach (['StoreCountryCode', 'InvoiceSellerCountry'] as $field) {
+            $code = $config->hasField($field) ? trim((string) $config->getField($field)) : '';
+            if ($code !== '') {
+                return strtoupper($code);
+            }
+        }
 
-        return $code !== '' ? strtoupper($code) : null;
+        return null;
     }
 
     protected function updateCMSFields(FieldList $fields): void

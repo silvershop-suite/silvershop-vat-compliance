@@ -10,6 +10,8 @@ parameters:
     # by integration tests when invoicing is present.
     excludePaths:
         - src/Extension/InvoiceVatExtension.php
+        - src/Invoicing/EuTaxDecider.php
+        - src/Report/IntraCommunitySuppliesReport.php
         - src/Report/VatByRateReport.php
     treatPhpDocTypesAsCertain: false
     silverstan:

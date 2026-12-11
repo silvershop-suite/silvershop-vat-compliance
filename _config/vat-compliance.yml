@@ -11,6 +11,10 @@ SilverShop\Page\CheckoutPageController:
   extensions:
     - SilverShop\VatCompliance\Extension\SteppedCheckoutExtension
 
+SilverShop\Model\TaxClass:
+  extensions:
+    - SilverShop\VatCompliance\Extension\TaxClassSupplyKindExtension
+
 SilverShop\Model\Order:
   extensions:
     - SilverShop\VatCompliance\Extension\OrderVatExtension
@@ -34,3 +38,16 @@ SilverStripe\Core\Injector\Injector:
   # Add the VAT-number field to single-page checkout. Remove/re-point this to opt out.
   SilverShop\Checkout\SinglePageCheckoutComponentConfig:
     class: SilverShop\VatCompliance\Checkout\VatAwareSinglePageCheckoutComponentConfig
+
+---
+Name: silvershop-vat-compliance-invoicing
+After:
+  - '#silvershop-invoicing'
+Only:
+  classexists: 'SilverShop\Invoicing\Tax\ProductTaxClassDecider'
+---
+# With silvershop-suite/invoicing 1.4: its documents get the EU rules per line (intra-Community supply, reverse charge for
+# services, export).
+SilverStripe\Core\Injector\Injector:
+  SilverShop\Invoicing\Tax\TaxDecider:
+    class: SilverShop\VatCompliance\Invoicing\EuTaxDecider

@@ -2,6 +2,7 @@
 
 use SilverShop\VatCompliance\Extension\InvoiceVatExtension;
 use SilverShop\VatCompliance\Extension\TaxLineExtension;
+use SilverShop\VatCompliance\Report\IntraCommunitySuppliesReport;
 use SilverShop\VatCompliance\Report\VatByRateReport;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Reports\Report;
@@ -23,13 +24,19 @@ foreach ($lineClasses as $lineClass) {
     }
 }
 
-if (class_exists(\SilverShop\Invoicing\ShopInvoice::class)) {
-    \SilverShop\Invoicing\ShopInvoice::add_extension(InvoiceVatExtension::class);
+foreach ([\SilverShop\Invoicing\ShopInvoice::class, \SilverShop\Invoicing\ShopCreditMemo::class] as $documentClass) {
+    if (class_exists($documentClass)) {
+        $documentClass::add_extension(InvoiceVatExtension::class);
+    }
 }
 
-// VatByRateReport reads silvershop-suite/invoicing's per-rate VAT breakdown (its ShopInvoiceLine). Without
-// invoicing there is no such data, so hide the report from the CMS report list — it also returns an
-// empty list from sourceRecords(). Keeps vat-compliance installable standalone.
+// VatByRateReport and IntraCommunitySuppliesReport read silvershop-suite/invoicing's documents. Without invoicing there
+// is no such data, so hide the reports from the CMS report list — they also return an empty list from sourceRecords().
+// Keeps vat-compliance installable standalone.
 if (!class_exists(\SilverShop\Invoicing\ShopInvoiceLine::class)) {
-    Config::modify()->merge(Report::class, 'excluded_reports', [VatByRateReport::class]);
+    Config::modify()->merge(
+        Report::class,
+        'excluded_reports',
+        [VatByRateReport::class, IntraCommunitySuppliesReport::class]
+    );
 }
