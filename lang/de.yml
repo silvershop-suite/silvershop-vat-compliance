@@ -29,7 +29,7 @@ de:
     CompanyRequired: 'Bitte geben Sie den Firmennamen ein.'
   SilverShop\VatCompliance\Report\VatByRateReport:
     TITLE: 'MwSt. nach Satz'
-    DESC: 'Für die Umsatzsteuer-Voranmeldung: Nettobetrag und Steuer je Art und Satz, Rechnungen minus Gutschriften, je Monat oder Quartal, nach Rechnungsdatum, mit der Kennzahl der Anmeldung.'
+    DESC: 'Für die Umsatzsteuer-Voranmeldung: Nettobetrag und Steuer je Art und Satz, Rechnungen minus Rechnungskorrekturen, je Monat oder Quartal, nach Rechnungsdatum, mit der Kennzahl der Anmeldung.'
     Start: 'Von (Rechnungsdatum)'
     End: 'Bis (Rechnungsdatum)'
     ColRate: 'Satz'
@@ -45,6 +45,7 @@ de:
     NoteMargin: 'Differenzbesteuerung: die Steuer auf die Marge berechnen und zur Steuer des Regelsatzes addieren.'
     NoteNone: 'Keine Steuerart: diese Dokumente prüfen (Versand vor invoicing 1.4).'
     NoteNoBox: 'Keine Kennzahl im Länderprofil.'
+    ColVatBox: 'Kennzahl der Steuer'
   SilverShop\VatCompliance\Report\ReverseChargeReport:
     TITLE: 'Bestellungen mit Reverse-Charge'
     DESC: 'B2B-Bestellungen innerhalb der EU mit Reverse-Charge, für einen Zeitraum.'
@@ -61,7 +62,7 @@ de:
     SupplyKindDesc: 'Für Geschäftskunden in der EU: Waren in ein anderes EU-Land sind eine innergemeinschaftliche Lieferung, bei Dienstleistungen schuldet der Kunde die Steuer.'
   SilverShop\VatCompliance\Report\IntraCommunitySuppliesReport:
     TITLE: 'Innergemeinschaftliche Umsätze (ZM)'
-    DESC: 'Je USt-IdNr. des Kunden: Waren an Unternehmen in anderen EU-Ländern und Dienstleistungen mit Steuerschuldumkehr, netto, Rechnungen minus Gutschriften, je Monat oder Quartal.'
+    DESC: 'Je USt-IdNr. des Kunden: Waren an Unternehmen in anderen EU-Ländern und Dienstleistungen mit Steuerschuldumkehr, netto, Rechnungen minus Rechnungskorrekturen, je Monat oder Quartal.'
     ColCountry: 'Land'
     ColVatNumber: 'USt-IdNr.'
     ColCustomer: 'Kunde'

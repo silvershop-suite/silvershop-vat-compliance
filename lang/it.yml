@@ -45,6 +45,7 @@ it:
     NoteMargin: 'Regime del margine: calcola l''IVA sul margine e aggiungila all''IVA dell''aliquota ordinaria.'
     NoteNone: 'Nessuna categoria IVA: controlla questi documenti (spedizione prima di invoicing 1.4).'
     NoteNoBox: 'Nessun rigo nel profilo del paese.'
+    ColVatBox: 'Rigo dell''IVA'
   SilverShop\VatCompliance\Report\ReverseChargeReport:
     TITLE: 'Ordini in reverse charge'
     DESC: 'Ordini B2B intra-UE con IVA in reverse charge, in un periodo.'

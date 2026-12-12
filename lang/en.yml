@@ -45,6 +45,7 @@ en:
     NoteMargin: 'Margin scheme: work out the VAT on the margin and add it to the VAT of the standard rate.'
     NoteNone: 'No VAT category: check these documents (shipping before invoicing 1.4).'
     NoteNoBox: 'No box in the country profile.'
+    ColVatBox: 'Box for the VAT'
   SilverShop\VatCompliance\Report\ReverseChargeReport:
     TITLE: 'Reverse-charged orders'
     DESC: 'B2B intra-EU orders with VAT reverse-charged, for a period.'

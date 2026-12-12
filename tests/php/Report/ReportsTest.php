@@ -36,6 +36,31 @@ class ReportsTest extends SapphireTest
     }
 
     /**
+     * The box of a row: rates first, then the category alone; since 1.6 a box can be only for invoices or only for
+     * credit memos (Belgium: 03 for sales at 21%, 49 for credit notes).
+     */
+    public function testBoxOfARow(): void
+    {
+        $boxes = [
+            '03' => ['categories' => ['S' => true], 'rates' => ['0.21' => true], 'documents' => ['invoice' => true]],
+            '00' => ['categories' => ['Z' => true, 'E' => true], 'documents' => ['invoice' => true]],
+            '49' => [
+                'categories' => ['S' => true, 'Z' => true, 'E' => true],
+                'documents' => ['credit_memo' => true],
+            ],
+            '1e' => ['categories' => ['O' => true]],
+        ];
+
+        $this->assertSame('03', VatByRateReport::box('S', 0.21, $boxes, 'invoice'));
+        $this->assertSame('49', VatByRateReport::box('S', 0.21, $boxes, 'credit_memo'));
+        $this->assertSame('', VatByRateReport::box('S', 0.06, $boxes, 'invoice'));
+        $this->assertSame('00', VatByRateReport::box('E', 0.0, $boxes, 'invoice'));
+        $this->assertSame('49', VatByRateReport::box('E', 0.0, $boxes, 'credit_memo'));
+        $this->assertSame('1e', VatByRateReport::box('O', 0.0, $boxes, 'credit_memo'), 'a box for any document');
+        $this->assertSame('03', VatByRateReport::box('S', 0.21, $boxes), 'without a kind of document: as before 1.6');
+    }
+
+    /**
      * ReverseChargeReport lists placed orders flagged ReverseCharge (the field OrderVatExtension adds)
      * and leaves ordinary orders out. Reads only SilverShop_Order, so it needs no invoicing.
      */

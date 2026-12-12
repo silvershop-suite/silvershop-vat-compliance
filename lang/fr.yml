@@ -45,6 +45,7 @@ fr:
     NoteMargin: 'Régime de la marge : calculez la TVA sur la marge et ajoutez-la à la TVA du taux normal.'
     NoteNone: 'Pas de catégorie de TVA : vérifiez ces documents (frais de port avant invoicing 1.4).'
     NoteNoBox: 'Pas de case dans le profil du pays.'
+    ColVatBox: 'Case de la TVA'
   SilverShop\VatCompliance\Report\ReverseChargeReport:
     TITLE: 'Commandes en autoliquidation'
     DESC: 'Commandes B2B intra-UE avec TVA en autoliquidation, sur une période.'

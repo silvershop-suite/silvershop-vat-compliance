@@ -45,6 +45,7 @@ nl:
     NoteMargin: 'Margeregeling: bereken de btw over de winstmarge en tel die op bij de btw van het algemene tarief.'
     NoteNone: 'Geen btw-soort: controleer deze documenten (verzendkosten van voor facturatie 1.4).'
     NoteNoBox: 'Geen rubriek in het landprofiel.'
+    ColVatBox: 'Rubriek voor de btw'
   SilverShop\VatCompliance\Report\ReverseChargeReport:
     TITLE: 'Bestellingen met verlegde btw'
     DESC: 'B2B intra-EU-bestellingen met verlegde btw, voor een periode.'

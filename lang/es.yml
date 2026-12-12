@@ -45,6 +45,7 @@ es:
     NoteMargin: 'Régimen del margen: calcula el IVA sobre el margen y súmalo al IVA del tipo general.'
     NoteNone: 'Sin categoría de IVA: revisa estos documentos (envío anterior a invoicing 1.4).'
     NoteNoBox: 'Sin casilla en el perfil del país.'
+    ColVatBox: 'Casilla del IVA'
   SilverShop\VatCompliance\Report\ReverseChargeReport:
     TITLE: 'Pedidos con inversión del sujeto pasivo'
     DESC: 'Pedidos B2B intracomunitarios con inversión del sujeto pasivo, durante un periodo.'

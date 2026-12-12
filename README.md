@@ -28,6 +28,12 @@ composer require silvershop-suite/vat-compliance
 
 Then run `dev/build?flush=1`.
 
+### After the update to 1.6
+
+Nothing to do. With invoicing 1.5, **Reports → VAT by rate** has the boxes of the returns of Belgium, Germany, France, Luxembourg and
+Austria too. In Belgium and France credit notes have boxes of their own: there the report gives them as positive amounts in those
+boxes, instead of subtracting them. See [VAT return and ICP list](#vat-return-and-icp-list).
+
 ### After the update to 1.5
 
 Run `dev/build`. **The checkout changes in one case**: a customer with a VAT number of another EU country whose goods are
@@ -138,11 +144,26 @@ countries). Exempt supplies are not in the return, and for the margin scheme the
 note says so. **Reports → Intra-Community supplies (ICP)** lists per customer VAT number the goods (K) and services (AE) without
 VAT, for the recapitulative statement. Both have a CSV export.
 
+Since 1.6 a box of the profile can be for invoices or credit memos only (`documents: { invoice: true }` or
+`{ credit_memo: true }`), and can name the box for its VAT (`vat_box`). A box for credit memos only gets them as positive amounts;
+other boxes subtract them. When a box names a box for its VAT, the report has a column **Box for the VAT**. With invoicing 1.5:
+
+| Country | Return | Boxes |
+| --- | --- | --- |
+| Belgium | Periodic VAT return | 00 (0%, exempt), 01/02/03 (6/12/21%, VAT in 54), 44 (services to EU businesses), 46 (intra-Community supplies), 47 (exports); credit notes in 48 (on 44/46) and 49 (the others, VAT in 64) |
+| Germany | Umsatzsteuer-Voranmeldung | 81 (19%), 86 (7%), 35 (other rates, VAT in 36), 41, 43, 48, 21, 45; credit memos subtracted |
+| France | CA3 | 08 (20%), 9B (10%), 09 (5.5%), T6 (2.1%), F2, E1, E2; credit memos in B5 (VAT in line 21) and F8; lines 08-T6 add up to A1 |
+| Luxembourg | Déclaration TVA (eCDF) | 701/703/705/031 (17/14/8/3%, VAT in 702/704/706/040), 457, 014, 016, 423, 019; credit memos subtracted |
+| Austria | UVA (U30) | 022 (20%), 029 (10%), 006 (13%), 124 (4.9%), 017, 011, 020; every row also in KZ 000; services to EU businesses are not in the UVA |
+
+A row without a box has a note. The margin scheme has no box anywhere: the bookkeeper works out the VAT on the margin.
+
 Without invoicing both reports are hidden and empty.
 
 ## Roadmap
 
-- **v2 — EU B2B:** done (1.1 to 1.5): VAT number, VIES, reverse charge and intra-Community supply per line, exports, reports.
+- **v2 — EU B2B:** done (1.1 to 1.6): VAT number, VIES, reverse charge and intra-Community supply per line, exports, reports,
+  the VAT return boxes of NL, BE, DE, FR, LU and AT.
 - **v3 — EU destination / OSS:** destination-based B2C rates with OSS thresholds, per-country rate
   tables, seller + buyer VAT numbers on the invoice.
 - **Region architecture:** pluggable region rulesets (EU first; UK/CH/… added as rulesets, not forks).
